@@ -1,7 +1,7 @@
 {
     "security_version": 1,
     "plugin_id": "synthetic_biology",
-    "manifest_hash": "b86c297dd68e40b212ae8e25d988f891a2cf1f94067765fcdb76f6ec3865228f",
+    "manifest_hash": "a8c2e0603230e27fc3d4c2405ab99a3f09d5bed4af3bd98d0a82c306613c0eaf",
     "exclusions": [
         "tests",
         ".coderabbit.yaml",
@@ -15,7 +15,7 @@
         "scripts/run_demo_showcase.py": "e0cc3524af5a8a8880f742d6daee50ac7d859aaa4ab058abd81cfa9a80596ef0",
         "scripts/verify_security_ledger.py": "69405385893e17e4a0700a425eba981c9cf893b7f61c2bf8c93678264fc8ef96",
         "src/karcytics_plugins/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "src/karcytics_plugins/synthetic_biology/__init__.py": "693b32e6b4a38db1377fc8aa089331d317c2bac1e0fcc02c49127e798b035662",
+        "src/karcytics_plugins/synthetic_biology/__init__.py": "5645bc95c4716cca7218e2eb8619a8c1f8627466e6e040d6f40fc5c058752f58",
         "src/karcytics_plugins/synthetic_biology/analysis/__init__.py": "e5f7a4db1fca31752fdaf90c617e6e4ee81d3db75f1e4266aedc62ed0c113f43",
         "src/karcytics_plugins/synthetic_biology/analysis/api/__init__.py": "d2cf7ae9e531600b2463ad65d4ee2776b447eeed2fecf96e24b5245aae386295",
         "src/karcytics_plugins/synthetic_biology/analysis/api/cello_ucf.json": "55700031d764a7741251ea63ca5773fbe29bdaca25715968c87847c27837acf5",
@@ -40,6 +40,7 @@
         "src/karcytics_plugins/synthetic_biology/analysis/crispr/__init__.py": "3aa6c5f3b2509487492bfd5e491e384fc0272896a397f979d820bddac1e4a605",
         "src/karcytics_plugins/synthetic_biology/analysis/crispr/grna_designer.py": "d943b3c2c91e15a0799cc30547454ab774e2568918a4c387b6b278f3718a9226",
         "src/karcytics_plugins/synthetic_biology/analysis/crispr/off_target_scope.py": "9893ed6d6e1a57895a04a1377549bd000d8860bc8f8ff3cebdd1bb8c513ba43f",
+        "src/karcytics_plugins/synthetic_biology/analysis/daemon_worker.py": "d8ba7d98bc3c52b92de33959e423139be89a2340274d035bfc161f54702faca0",
         "src/karcytics_plugins/synthetic_biology/analysis/empirical/__init__.py": "9837641187ce98cf55beb5760de3b44e89d489b43b38e44f9223df316fc18b13",
         "src/karcytics_plugins/synthetic_biology/analysis/empirical/fcs_ingestion.py": "b65b3b849264d672d74a9cd5abf2f0ff843f2f938c2b2695e84fd5e9ad26574f",
         "src/karcytics_plugins/synthetic_biology/analysis/empirical/ml_optimizer.py": "172fb6a7832701e8bc66d01becafa6223e0bcd1f09dae1cea465604aea4632bb",
@@ -61,6 +62,7 @@
         "src/karcytics_plugins/synthetic_biology/analysis/simulation/circuit_engine.py": "e629fd600ad22ae470f77a19eac155f10f444d361f46326db40bb56c0c1e4a1d",
         "src/karcytics_plugins/synthetic_biology/analysis/simulation/kinetics.py": "efc8660a9eedec63888fda0a39091113ff7b9a9c5ba6a4b0db6fa1568b2e6ff7",
         "src/karcytics_plugins/synthetic_biology/analysis/simulation/topology.py": "4dc6440933d2210c77a8b20ff0dbce7e2aba11f4cdf3ca91ea6ea8e6935b42da",
+        "src/karcytics_plugins/synthetic_biology/analysis/startup.py": "f36945684be61a0779677d409418a45561b667e97a42f01bc389116f20f1e733",
         "src/karcytics_plugins/synthetic_biology/analysis/state.py": "2db038561a4fecdb410baae2cd376ecb5b9b6addb2cc7b133959ccd03d9b02a4",
         "src/karcytics_plugins/synthetic_biology/analysis/units.py": "9c7080b24633b01e80c742e88e7fd733aeb77e37b9f83ef6113f4e048287b147",
         "src/karcytics_plugins/synthetic_biology/analysis/user_paths.py": "676f0c2952562201ad3a5fb36676939f2cdd32b1765a4f4c295b6e47e5be6bdc",
