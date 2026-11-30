@@ -1,7 +1,7 @@
 {
     "security_version": 1,
     "plugin_id": "synthetic_biology",
-    "manifest_hash": "e41301a5b69e724a5de22d6efd6e96d6455aade25dc7f4620b3261d721e7e03a",
+    "manifest_hash": "9b1eed17a929dbb936238b6f39ca0a929253a2669aa947cf0b7051e8eb22019a",
     "exclusions": [
         "tests",
         ".coderabbit.yaml",
