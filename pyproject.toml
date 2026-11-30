@@ -1,6 +1,6 @@
 [project]
 name = "synthetic-biology-module"
-version = "0.2.0"
+version = "0.3.0"
 description = "Biological logic gate construction, orthogonality checking, and kinetic simulation for synthetic genetic circuits."
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -51,7 +51,7 @@ where = ["src"]
 synthetic_biology = "karcytics_plugins.synthetic_biology:initialize"
 
 [tool.karcytics.plugin]
-released_at = "2026-11-25"
+released_at = "2026-11-30"
 id = "synthetic_biology"
 display_name = "Synthetic Biology"
 name = "Synthetic Biology Module"
@@ -62,39 +62,50 @@ environment = ".venv"
 requirements = "requirements.txt"
 is_beta = true
 release_notes = """
-First release carrying the primer and amplification workflow, and the first in \
-which every Critical and High finding of the internal audit is closed.
+Adds Cyto Academy to this module, and fixes a first-launch failure that could \
+stop the module opening at all.
 
 New
-- Primer design: rubric screening, nearest-neighbour thermodynamics, candidate \
-ranking, and export.
-- In-silico PCR: binding-site search on linear and circular templates, with no \
-product, multiple products and primer-dimer returned as results rather than errors.
-- Restriction digest over Bio.Restriction, and a gel migration model.
-- Methods text now cites REBASE and the gel mobility model.
+- Cyto Academy course "Plasmid Assembly: From Sequence to Gel": a 25-minute \
+guided walkthrough that loads a sequence, designs and screens a primer pair, \
+adds a restriction tail, and reads the predicted product and gel. It teaches \
+which numbers the module computed, which are conventions it chose, and which \
+decisions remain the user's.
+- Sequence entry by paste and by drag-and-drop, alongside file import. Raw \
+bases, FASTA and GenBank are all accepted on every route, the format is \
+detected from the content rather than the file extension, and every change \
+made to a pasted sequence is reported rather than applied silently.
 
 Corrected
-- Circuit simulation plotted promoter output integrated over time while \
-labelling the axis RPU. Production is now scaled by the degradation rate, the \
-unit travels with the result, and the demo preset was retuned with margin over \
-the re-measured Hopf threshold.
-- The CRISPR off-target panel implied a genome-wide search it had not performed; \
-it now states the scope it actually covered.
-- Flow-cytometry, NGS and parameter-fitting panels presented demonstration and \
-unvalidated data as real results. A single integrity rule now gates every view.
-- A non-DNA character in a 5' primer tail terminated the application.
-- A GenBank feature crossing the origin imported with the length of the whole \
-plasmid; compound locations now keep their segments and true extent.
-- A PCR product whose origin crossing fell inside the reverse primer's \
-footprint was reported as not wrapping.
-- The amplify selector read a state key that does not exist, so it never \
-offered more than one feature.
+- A first launch on a new installation could exceed the host's startup budget \
+and fail with "Virtual Environment connection failed", because the plugin \
+built its plotting font cache before reporting itself ready. That work now \
+happens once, during installation. Time to ready on a cold cache went from \
+25.3 s to 3.2 s against a 30 s limit.
+- Installation now verifies the plugin's virtual environment before reporting \
+success, so a dependency that installs but cannot be imported is named at \
+install time instead of failing later during an analysis.
+- A file dropped on the Plasmid Assembly tab was silently ignored unless it \
+was a part from the palette; an unsupported file now says what it found.
+- A file whose contents did not match its extension was read as the wrong \
+format.
 
 Known limitations
 - Off-target search covers loaded sequences only; no genome FASTA loading yet.
 - Codon-usage and promoter-motif findings of the audit remain open at Medium.
+- Orthogonality checking is described in this module's summary but is not \
+implemented.
 """
-custom_exclusions = ["tests"]
+# Files the SDK signer leaves out of security.json. This is NOT the packaging
+# list: what reaches an end user is decided by EXCLUDE_PATTERNS in
+# .github/workflows/release.yml. The only entries that belong here are files
+# excluded from the release zip that the signer would otherwise hash, because
+# the host fails installation with "Missing File" for any ledger entry the zip
+# does not carry. .md and .pdf are outside the SDK's MANDATORY_EXTENSIONS and
+# are never hashed, so contributor documents are dropped by the zip alone and
+# must not be added here -- an entry that changes nothing reads like protection
+# it is not providing.
+custom_exclusions = ["tests", ".coderabbit.yaml", ".pre-commit-config.yaml"]
 requires = ["task_scheduler", "logger", "event_bus"]
 tags = ["synthetic biology", "logic gates", "genetic circuits", "CRISPR", "kinetic simulation", "SBOL", "bioinformatics"]
 homepage = "https://github.com/KalaimaranB/Karcytics-SyntheticBiology"
